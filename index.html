@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050805">
+  <title>ZENTRAX AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img class="mascot small-mascot" src="assets/mascote.gif" alt="Mascote ZENTRAX" onerror="this.style.display='none'">
+        <div><div class="brand-name">ZENTRAX</div><div class="brand-sub">INTELIGÊNCIA ARTIFICIAL</div></div>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Fechar menu">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> Nova conversa</button>
+      <div class="side-label">ESPAÇO DE TRABALHO</div>
+      <button class="nav-item active" data-view="chat">▤ <span>Conversas</span></button>
+      <button class="nav-item" data-view="library">⌘ <span>Biblioteca de scripts</span></button>
+      <button class="nav-item" data-view="editor">▣ <span>Editor visual</span></button>
+      <button class="nav-item" data-view="community">◎ <span>Comunidade</span></button>
+      <div class="side-label history-label">CONVERSAS ANTERIORES</div>
+      <div id="conversationList" class="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <div class="user-avatar">Z</div>
+        <div class="user-info"><b>Visitante</b><small>Modo de demonstração</small></div>
+        <button class="icon-btn" title="Configurações">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="openSidebar" aria-label="Abrir menu">☰</button>
+        <div class="top-title">ZENTRAX <span>AI</span></div>
+        <div class="top-actions"><span class="status-dot"></span><small>DEMONSTRAÇÃO</small></div>
+      </header>
+
+      <section class="view active-view" id="chatView">
+        <div class="chat-heading">
+          <img class="mascot hero-mascot" src="assets/mascote.gif" alt="Mascote ZENTRAX" onerror="this.style.display='none'">
+          <div><h1>ZENTRAX</h1><p>Sua inteligência. Seu universo.</p></div>
+        </div>
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb">Z</div>
+            <h2>O que vamos criar hoje?</h2>
+            <p>Descreva sua ideia. O ZENTRAX está preparado para ajudar a planejar seus projetos e códigos.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Crie uma interface moderna com tema verde neon.">✦ Criar uma interface</button>
+              <button class="suggestion" data-prompt="Ajude-me a organizar um projeto de programação.">⌘ Planejar um projeto</button>
+              <button class="suggestion" data-prompt="Explique como estruturar um script no Roblox Studio.">▣ Aprender Roblox Studio</button>
+            </div>
+          </div>
+        </div>
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Descreva o que você deseja criar..." aria-label="Mensagem"></textarea>
+          <div class="composer-bottom"><span>Enter para enviar · Shift + Enter para quebrar linha</span><button class="send-btn" type="submit">Enviar ↑</button></div>
+        </form>
+        <p class="disclaimer">Demonstração de interface. A conexão com um modelo de IA será configurada no backend.</p>
+      </section>
+
+      <section class="view" id="libraryView">
+        <div class="page-heading"><div><p class="eyebrow">SEU ESPAÇO</p><h1>Biblioteca de scripts</h1><p>Guarde seus códigos para encontrar depois.</p></div></div>
+        <div class="toolbar"><input id="scriptSearch" placeholder="Pesquisar scripts..."><button class="primary-btn" id="addExampleScript">＋ Adicionar exemplo</button></div>
+        <div class="script-grid" id="scriptGrid"></div>
+        <div class="empty-state" id="libraryEmpty">Ainda não há scripts salvos. Quando a IA estiver conectada, você poderá guardar suas criações aqui.</div>
+      </section>
+
+      <section class="view" id="editorView">
+        <div class="page-heading"><div><p class="eyebrow">ESTÚDIO DE CRIAÇÃO</p><h1>Editor visual</h1><p>Edite a aparência da prévia e veja as mudanças em tempo real.</p></div></div>
+        <div class="editor-layout">
+          <div class="editor-canvas-wrap">
+            <div class="canvas-toolbar"><b>PRÉ-VISUALIZAÇÃO</b><span>● RASCUNHO</span></div>
+            <div class="design-canvas" id="designCanvas">
+              <div class="demo-window" id="demoWindow">
+                <div class="demo-title" id="demoTitle">MEU PAINEL</div>
+                <button class="demo-button selected-element" id="demoButton">Botão principal</button>
+                <div class="demo-caption" id="demoCaption">Sua interface começa aqui.</div>
+              </div>
+            </div>
+          </div>
+          <div class="properties">
+            <h3>Propriedades</h3>
+            <label>Texto do título<input id="titleInput" value="MEU PAINEL"></label>
+            <label>Texto do botão<input id="buttonInput" value="Botão principal"></label>
+            <label>Cor de destaque<input id="accentInput" type="color" value="#39ff14"></label>
+            <label>Cor de fundo<input id="backgroundInput" type="color" value="#101710"></label>
+            <label>Arredondamento <input id="radiusInput" type="range" min="0" max="32" value="16"></label>
+            <button class="primary-btn full" id="saveDesign">Salvar visual</button>
+            <p class="tiny-note">Esta primeira prévia edita um modelo demonstrativo. A sincronização automática com código gerado será adicionada quando o motor de IA e os formatos de projeto forem conectados.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="communityView">
+        <div class="page-heading"><div><p class="eyebrow">COMPARTILHAMENTO</p><h1>Comunidade ZENTRAX</h1><p>Descubra criações compartilhadas por outros usuários.</p></div></div>
+        <div class="community-notice"><b>Comunidade em preparação</b><p>Aqui aparecerão scripts públicos, perfis de criadores, favoritos e comentários. A publicação real exige contas e banco de dados no servidor.</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="context-menu" id="contextMenu">
+    <button id="renameConversation">✎ Renomear conversa</button>
+    <button class="danger" id="deleteConversation">⌫ Apagar conversa</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
